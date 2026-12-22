@@ -66,15 +66,30 @@ def generate_activity(topic, class_level, subject, language):
         try:
             response = client.models.generate_content(
                models = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.8-flash",
-    "gemini-helium"
-]
+                    "gemini-3.5-flash-lite",
+                    "gemini-3.8-flash",
+                    "gemini-helium"
+                ]
 
-            return response.text
+            for model in models:
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt
+            )
+
+            if response.text:
+                return response.text
 
         except Exception as e:
-            if "503" in str(e) and attempt < 2:
-                time.sleep(5)
-            else:
-                raise
+            error = str(e)
+
+            if any(code in error for code in
+                   ["429", "503", "404"]):
+                continue
+
+            raise
+
+    raise Exception(
+        "AI services are temporarily unavailable."
+    )
