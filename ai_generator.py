@@ -65,9 +65,11 @@ def generate_activity(topic, class_level, subject, language):
     for attempt in range(3):
         try:
             response = client.models.generate_content(
-                model="gemini-3.5-flash-lite",
-                contents=prompt
-            )
+               models = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-helium"
+]
 
             return response.text
 
