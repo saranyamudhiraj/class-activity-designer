@@ -85,7 +85,6 @@ h1, h2, h3, p, label {
     box-shadow: 0 4px 10px #00000015;
 }
 </style>
-}
 """, unsafe_allow_html=True)
 
 # Sidebar
