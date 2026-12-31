@@ -62,24 +62,21 @@ def generate_activity(topic, class_level, subject, language):
     - Use safe and affordable classroom materials.
     - Make the activity interactive and engaging.
     """
-    for attempt in range(3):
+        models = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-helium"
+    ]
+
+    for model in models:
         try:
             response = client.models.generate_content(
-               models = [
-                    "gemini-3.5-flash-lite",
-                    "gemini-3.8-flash",
-                    "gemini-helium"
-                ]
+                model=model,
+                contents=prompt
+            )
 
-            for model in models:
-                try:
-                   response = client.models.generate_content(
-                       model=model,
-                       contents=prompt
-                  )
-
-                  if response.text:
-                      return response.text
+            if response.text:
+                return response.text
 
         except Exception as e:
             error = str(e)
