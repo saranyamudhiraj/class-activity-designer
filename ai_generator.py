@@ -72,14 +72,14 @@ def generate_activity(topic, class_level, subject, language):
                 ]
 
             for model in models:
-        try:
-            response = client.models.generate_content(
-                model=model,
-                contents=prompt
-            )
+                try:
+                   response = client.models.generate_content(
+                       model=model,
+                       contents=prompt
+                  )
 
-            if response.text:
-                return response.text
+                  if response.text:
+                      return response.text
 
         except Exception as e:
             error = str(e)
