@@ -62,10 +62,10 @@ def generate_activity(topic, class_level, subject, language):
     - Use safe and affordable classroom materials.
     - Make the activity interactive and engaging.
     """
-        models = [
-            "gemini-3.5-flash-lite",
-            "gemini-3.8-flash",
-            "gemini-helium"
+    models = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-helium"
     ]
 
     for model in models:
